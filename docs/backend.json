@@ -1,0 +1,159 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the Wavelength Wonders game.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user."
+        },
+        "username": {
+          "type": "string",
+          "description": "The user's chosen username."
+        }
+      },
+      "required": [
+        "id",
+        "username"
+      ]
+    },
+    "Room": {
+      "title": "Room",
+      "type": "object",
+      "description": "Represents a private game room.",
+      "properties": {
+        "roomCode": {
+          "type": "string",
+          "description": "The unique code for joining the room."
+        },
+        "hostId": {
+          "type": "string",
+          "description": "Reference to the User who is the host of the room."
+        },
+        "numberOfRounds": {
+          "type": "number",
+          "description": "The number of rounds to be played in the game."
+        },
+        "timePerRound": {
+          "type": "number",
+          "description": "The time allowed per round in seconds."
+        },
+        "userIds": {
+          "type": "array",
+          "description": "References to the users in the room.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "users": {
+          "type": "object",
+          "description": "Map of user data for users in the room.",
+          "additionalProperties": {
+            "$ref": "#/entities/User"
+          }
+        },
+        "teams": {
+            "type": "object",
+            "properties": {
+                "teamA": {
+                    "type": "array",
+                    "items": { "type": "string" }
+                },
+                "teamB": {
+                    "type": "array",
+                    "items": { "type": "string" }
+                }
+            }
+        },
+        "scores": {
+            "type": "object",
+            "properties": {
+                "teamA": { "type": "number" },
+                "teamB": { "type": "number" }
+            }
+        },
+        "gameState": {
+          "type": "string",
+          "enum": ["lobby", "playing", "finished"],
+          "description": "The current state of the game in the room."
+        }
+      },
+      "required": [
+        "roomCode",
+        "hostId",
+        "numberOfRounds",
+        "timePerRound",
+        "userIds",
+        "users",
+        "teams",
+        "scores",
+        "gameState"
+      ]
+    },
+    "GameRound": {
+      "title": "GameRound",
+      "type": "object",
+      "description": "Represents a single round of the Wavelength Wonders game within a room.",
+      "properties": {
+        "id": { "type": "string" },
+        "roomId": { "type": "string" },
+        "roundNumber": { "type": "number" },
+        "phase": {
+            "type": "string",
+            "enum": ["GIVING_CLUE", "GUESSING", "REVEAL"]
+        },
+        "targetWavelength": { "type": "number" },
+        "clueGiverId": { "type": "string" },
+        "guessingTeam": { "type": "string", "enum": ["teamA", "teamB"] },
+        "cluePhrase": { "type": "string" },
+        "guessWavelength": { "type": "number" },
+        "score": { "type": "number" },
+        "concept": {
+            "type": "object",
+            "properties": {
+                "left": { "type": "string" },
+                "right": { "type": "string" }
+            }
+        }
+      },
+      "required": [
+        "id",
+        "roomId",
+        "roundNumber",
+        "phase",
+        "targetWavelength",
+        "clueGiverId",
+        "guessingTeam"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": {
+      "/users/{userId}": {
+        "schema": {
+          "$ref": "#/entities/User"
+        },
+        "description": "Stores user profiles."
+      },
+      "/rooms/{roomId}": {
+        "schema": {
+          "$ref": "#/entities/Room"
+        },
+        "description": "Stores game room data."
+      },
+      "/rooms/{roomId}/rounds/{roundId}": {
+        "schema": {
+          "$ref": "#/entities/GameRound"
+        },
+        "description": "Stores individual round data for a game."
+      }
+    }
+  }
+}

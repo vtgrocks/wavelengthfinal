@@ -1,0 +1,19 @@
+{
+  "genres": [
+    { "left": "Comedy", "right": "Drama" },
+    { "left": "Fantasy", "right": "Sci-Fi" },
+    { "left": "Action", "right": "Thriller" },
+    { "left": "Horror", "right": "Romance" },
+    { "left": "Documentary", "right": "Animation" },
+    { "left": "Indie", "right": "Blockbuster" },
+    { "left": "Silent Film", "right": "Musical" },
+    { "left": "Noir", "right": "Western" },
+    { "left": "Cult Classic", "right": "Oscar Winner" },
+    { "left": "So Bad It's Good", "right": "Genuinely Good" },
+    { "left": "Mainstream", "right": "Niche" },
+    { "left": "Lighthearted", "right": "Serious" },
+    { "left": "Simple Story", "right": "Complex Plot" },
+    { "left": "Critically Acclaimed", "right": "Fan Favorite" },
+    { "left": "Low-Budget", "right": "Big-Budget" }
+  ]
+}
